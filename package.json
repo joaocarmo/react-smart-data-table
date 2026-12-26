@@ -3,19 +3,12 @@
   "version": "0.0.0-development",
   "description": "A smart data table component for React.js meant to be configuration free",
   "private": false,
-  "main": "dist/react-smart-data-table.umd.js",
-  "module": "dist/react-smart-data-table.es.js",
-  "types": "dist/react-smart-data-table.d.ts",
+  "type": "module",
+  "main": "dist/react-smart-data-table.es.js",
+  "types": "dist/index.d.ts",
   "exports": {
     ".": {
-      "import": {
-        "types": "./dist/react-smart-data-table.d.mts",
-        "default": "./dist/react-smart-data-table.es.js"
-      },
-      "require": {
-        "types": "./dist/react-smart-data-table.d.ts",
-        "default": "./dist/react-smart-data-table.umd.js"
-      },
+      "types": "./dist/index.d.ts",
       "default": "./dist/react-smart-data-table.es.js"
     },
     "./css": "./dist/react-smart-data-table.css",
@@ -30,8 +23,9 @@
   "scripts": {
     "build:docs": "rimraf dist-example && pnpm build:example",
     "build:example": "vite build --config vite.config.example.ts",
-    "build:types": "tsc -p tsconfig.declaration.json && node scripts/build-types.mjs",
+    "build:types": "tsc -p tsconfig.declaration.json && node scripts/build-types.mjs && pnpm check:types",
     "build": "vite build",
+    "check:types": "tsc --ignoreConfig --noEmit --module nodenext --jsx react-jsx dist/index.d.ts",
     "clean": "rimraf dist/ dist-example/",
     "dev": "vite",
     "lint:fix": "oxlint --fix",

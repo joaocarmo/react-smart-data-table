@@ -1,5 +1,4 @@
 /// <reference types="vitest/config" />
-import { resolve } from 'path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
@@ -10,13 +9,9 @@ export default defineConfig(({ command }) => ({
   },
   build: {
     lib: {
-      entry: resolve(__dirname, 'lib/index.ts'),
-      name: 'SmartDataTable',
-      formats: ['es', 'umd'],
-      fileName: (format) =>
-        format === 'umd'
-          ? 'react-smart-data-table.umd.js'
-          : 'react-smart-data-table.es.js',
+      entry: 'lib/index.ts',
+      formats: ['es'],
+      fileName: 'react-smart-data-table.es',
     },
     rollupOptions: {
       external: [
@@ -29,15 +24,6 @@ export default defineConfig(({ command }) => ({
         'react/jsx-runtime',
       ],
       output: {
-        globals: {
-          'change-case': 'changeCase',
-          clsx: 'clsx',
-          'escape-string-regexp': 'escapeStringRegexp',
-          flat: 'flat',
-          linkifyjs: 'linkifyjs',
-          react: 'React',
-          'react/jsx-runtime': 'ReactJSXRuntime',
-        },
         assetFileNames: 'react-smart-data-table.[ext]',
       },
     },
