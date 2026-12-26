@@ -1,4 +1,4 @@
-import * as constants from '../helpers/constants'
+import * as constants from '../helpers/constants.js'
 
 export type ColumnToggleAllFn = (isChecked: boolean) => void
 

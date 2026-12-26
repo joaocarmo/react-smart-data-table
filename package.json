@@ -23,9 +23,8 @@
   "scripts": {
     "build:docs": "rimraf dist-example && pnpm build:example",
     "build:example": "vite build --config vite.config.example.ts",
-    "build:types": "tsc -p tsconfig.declaration.json && node scripts/build-types.mjs && pnpm check:types",
+    "build:types": "tsc -p tsconfig.declaration.json",
     "build": "vite build",
-    "check:types": "tsc --ignoreConfig --noEmit --module nodenext --jsx react-jsx dist/index.d.ts",
     "clean": "rimraf dist/ dist-example/",
     "dev": "vite",
     "lint:fix": "oxlint --fix",

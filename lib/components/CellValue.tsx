@@ -1,9 +1,9 @@
 import { memo, useCallback, useMemo } from 'react'
 import type { FC, PropsWithChildren, ReactNode } from 'react'
 import { find as linkifyFind } from 'linkifyjs'
-import HighlightValue from './HighlightValue'
-import * as utils from '../helpers/functions'
-import * as constants from '../helpers/constants'
+import HighlightValue from './HighlightValue.js'
+import * as utils from '../helpers/functions.js'
+import * as constants from '../helpers/constants.js'
 
 export interface CellValueProps {
   content?: ReactNode

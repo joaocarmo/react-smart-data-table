@@ -2,8 +2,8 @@ import { CSSProperties, MouseEvent, ReactNode } from 'react'
 import { flatten } from 'flat'
 import escapeStringRegexp from 'escape-string-regexp'
 import { snakeCase } from 'change-case'
-import fileImgExtensions from './file-extensions'
-import * as constants from './constants'
+import fileImgExtensions from './file-extensions.js'
+import * as constants from './constants.js'
 
 export type UnknownObject<T = unknown> = Record<string, T>
 

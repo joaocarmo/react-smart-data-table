@@ -1,9 +1,9 @@
 import { useReducer } from 'react'
-import type { SmartDataTableState } from '../types'
-import type { Column, Headers, UnknownObject } from '../helpers/functions'
-import TableAction from '../helpers/table-action.enum'
-import * as constants from '../helpers/constants'
-import defaultState from '../helpers/default-state'
+import type { SmartDataTableState } from '../types.js'
+import type { Column, Headers, UnknownObject } from '../helpers/functions.js'
+import TableAction from '../helpers/table-action.enum.js'
+import * as constants from '../helpers/constants.js'
+import defaultState from '../helpers/default-state.js'
 
 export type TableReducerAction<T = UnknownObject> =
   | { type: TableAction.FetchStart }

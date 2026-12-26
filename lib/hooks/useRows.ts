@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
-import type { Headers, Sorting, UnknownObject } from '../helpers/functions'
-import * as utils from '../helpers/functions'
-import { ORDER_ASC } from '../helpers/constants'
+import type { Headers, Sorting, UnknownObject } from '../helpers/functions.js'
+import * as utils from '../helpers/functions.js'
+import { ORDER_ASC } from '../helpers/constants.js'
 
 interface UseRowsOptions<T> {
   resolvedData: T[]

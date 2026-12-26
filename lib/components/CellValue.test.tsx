@@ -1,7 +1,7 @@
 import type { PropsWithChildren } from 'react'
 import { render, screen } from '@testing-library/react'
-import CellValue from './CellValue'
-import type { CellValueProps } from './CellValue'
+import CellValue from './CellValue.js'
+import type { CellValueProps } from './CellValue.js'
 
 const setup = (props: PropsWithChildren<CellValueProps>) => {
   const { children, content, ...otherProps } = props

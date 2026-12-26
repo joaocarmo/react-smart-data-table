@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
-import SelectAll from './SelectAll'
+import { userEvent } from '@testing-library/user-event'
+import SelectAll from './SelectAll.js'
 
 const locale = {
   selectAllWord: 'selectAllWord',

@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react'
 import type { FC, PropsWithChildren } from 'react'
-import * as utils from '../helpers/functions'
+import * as utils from '../helpers/functions.js'
 
 interface HighlightValueProps {
   filterValue: string

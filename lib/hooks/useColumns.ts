@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
-import type { Column, Headers, UnknownObject } from '../helpers/functions'
-import * as utils from '../helpers/functions'
+import type { Column, Headers, UnknownObject } from '../helpers/functions.js'
+import * as utils from '../helpers/functions.js'
 
 interface UseColumnsOptions<T> {
   resolvedData: T[]

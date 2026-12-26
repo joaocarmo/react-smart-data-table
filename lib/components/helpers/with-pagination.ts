@@ -1,4 +1,4 @@
-import type { PageChangeFn } from '../PaginatorItem'
+import type { PageChangeFn } from '../PaginatorItem.js'
 
 export interface WrappedComponentProps {
   activePage: number

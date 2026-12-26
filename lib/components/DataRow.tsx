@@ -1,17 +1,17 @@
 import { useCallback } from 'react'
 import type { MouseEvent, ReactNode } from 'react'
 import cx from 'clsx'
-import CellValue from './CellValue'
-import Table from './Table'
+import CellValue from './CellValue.js'
+import Table from './Table.js'
 import type {
   Column,
   Headers,
   ParseBool,
   ParseImg,
   UnknownObject,
-} from '../helpers/functions'
-import * as utils from '../helpers/functions'
-import { typedMemo } from '../helpers/typed-memo'
+} from '../helpers/functions.js'
+import * as utils from '../helpers/functions.js'
+import { typedMemo } from '../helpers/typed-memo.js'
 
 interface DataRowProps<T> {
   row: T

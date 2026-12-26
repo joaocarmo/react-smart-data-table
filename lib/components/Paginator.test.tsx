@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
-import Paginator from './Paginator'
-import type { PaginatorProps } from './Paginator'
+import { userEvent } from '@testing-library/user-event'
+import Paginator from './Paginator.js'
+import type { PaginatorProps } from './Paginator.js'
 
 const mockPageChange = vi.fn()
 
