@@ -28,15 +28,18 @@ export function useAsyncData<T = UnknownObject>({
   dataSampling,
   dispatch,
 }: UseAsyncDataOptions<T>): void {
-  // Capture column-parsing deps in a ref so they don't trigger re-fetches.
-  // Only `data` changes should trigger a new fetch (matching original behavior).
-  const columnDepsRef = useRef({
+  // Kept in a ref: inline functions and objects would fetch on every render
+  const latestRef = useRef({
+    dataKeyResolver,
+    dataRequestOptions,
     headers,
     orderedHeaders,
     hideUnordered,
     dataSampling,
   })
-  columnDepsRef.current = {
+  latestRef.current = {
+    dataKeyResolver,
+    dataRequestOptions,
     headers,
     orderedHeaders,
     hideUnordered,
@@ -48,17 +51,24 @@ export function useAsyncData<T = UnknownObject>({
       return
     }
 
+    // Ignore a response that arrives after `data` changed
+    let ignore = false
+
     const doFetch = async () => {
       dispatch({ type: TableAction.FetchStart })
 
       try {
         const asyncData = await utils.fetchData(data as string, {
           dataKey,
-          dataKeyResolver,
-          options: dataRequestOptions,
+          dataKeyResolver: latestRef.current.dataKeyResolver,
+          options: latestRef.current.dataRequestOptions,
         })
 
-        const currentDeps = columnDepsRef.current
+        if (ignore) {
+          return
+        }
+
+        const currentDeps = latestRef.current
 
         const columns = utils.parseDataForColumns<T>(
           asyncData as T[],
@@ -74,11 +84,19 @@ export function useAsyncData<T = UnknownObject>({
           columns: columns as Column<T>[],
         })
       } catch (err: unknown) {
+        if (ignore) {
+          return
+        }
+
         dispatch({ type: TableAction.FetchError })
         utils.errorPrint(err)
       }
     }
 
     void doFetch()
-  }, [data, dataKey, dataKeyResolver, dataRequestOptions, dispatch])
+
+    return () => {
+      ignore = true
+    }
+  }, [data, dataKey, dispatch])
 }

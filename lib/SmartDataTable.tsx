@@ -53,7 +53,7 @@ function SmartDataTable<T = utils.UnknownObject>({
   const {
     activePage,
     asyncData,
-    colProperties,
+    colProperties: stateColProperties,
     columns: stateColumns,
     isLoading,
     sorting,
@@ -88,6 +88,20 @@ function SmartDataTable<T = utils.UnknownObject>({
     [data, asyncData],
   )
 
+  // Toggles only change `invisible`, all other settings follow the `headers` prop
+  const colProperties = useMemo(() => {
+    const merged = { ...stateColProperties }
+
+    for (const key of Object.keys(headers)) {
+      merged[key] = {
+        ...headers[key],
+        invisible: merged[key]?.invisible ?? headers[key]?.invisible,
+      }
+    }
+
+    return merged
+  }, [stateColProperties, headers])
+
   // Memoized columns
   const columns = useColumns<T>({
     resolvedData,
@@ -108,6 +122,11 @@ function SmartDataTable<T = utils.UnknownObject>({
     activePage,
     perPage,
   })
+
+  const contextValue = useMemo(
+    () => ({ ...state, asyncData: resolvedData, colProperties, columns }),
+    [state, resolvedData, colProperties, columns],
+  )
 
   // Stable callbacks
   const handleOnPageChange = useCallback(
@@ -149,11 +168,15 @@ function SmartDataTable<T = utils.UnknownObject>({
     (
       event: MouseEvent<HTMLElement>,
       rowData: T,
-      rowIndex: number,
+      _pageRowIndex: number,
       tableData: T[],
     ) => {
       if (typeof onRowClick === 'function') {
-        onRowClick(event, { rowData, rowIndex, tableData })
+        onRowClick(event, {
+          rowData,
+          rowIndex: tableData.indexOf(rowData),
+          tableData,
+        })
       }
     },
     [onRowClick],
@@ -278,7 +301,7 @@ function SmartDataTable<T = utils.UnknownObject>({
     )
   }
 
-  if (isLoading) {
+  if (isLoading && utils.isString(data)) {
     return loader
   }
 
@@ -287,7 +310,7 @@ function SmartDataTable<T = utils.UnknownObject>({
   }
 
   return (
-    <SmartDataTableContext value={state}>
+    <SmartDataTableContext value={contextValue}>
       <section className="rsdt rsdt-container">
         {renderToggles()}
         <Table data-table-name={name} className={className}>
