@@ -93,13 +93,7 @@ describe('fetchData(), should return remote data', () => {
 
   it.each(tests)('Testing %s', async (name, data, options, expected) => {
     await expect(fetchData(data, options)).resolves.toEqual(expected)
-  })
-
-  it('Checks the fetch calls', () => {
-    const numRemoteCalls = tests.filter(
-      ([, data]) => typeof data === 'string',
-    ).length
-    expect(fetchMock.mock.calls.length).toEqual(numRemoteCalls)
+    expect(fetchMock).toHaveBeenCalledTimes(typeof data === 'string' ? 1 : 0)
   })
 })
 
