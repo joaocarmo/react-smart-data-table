@@ -16,6 +16,7 @@ import {
   parseDataForRows,
   parseHeader,
   sliceRowsPerPage,
+  sortBy,
   sortData,
   valueOrDefault,
   FetchDataOptions,
@@ -528,6 +529,24 @@ test('sliceRowsPerPage(), should return a properly sized array', () => {
   const slicedData = sliceRowsPerPage(data, currentPage, perPage)
   expect(Array.isArray(slicedData)).toBe(true)
   expect(slicedData).toHaveLength(Math.min(N, perPage))
+})
+
+test('sortBy(), should group mixed types and put empty values last', () => {
+  const values = ['b', null, 10, 'a', undefined, 9]
+  const sorted = sortBy(
+    values.map((value) => ({ value })),
+    'value',
+    true,
+  )
+
+  expect(sorted.map(({ value }) => value)).toEqual([
+    9,
+    10,
+    'a',
+    'b',
+    null,
+    undefined,
+  ])
 })
 
 test('sortData(), should return a properly sorted array', () => {

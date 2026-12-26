@@ -133,11 +133,21 @@ export const sortBy = <T = UnknownObject>(
   compareFn: HeaderSortable<T>,
 ): T[] => {
   const defaultSort: CompareFunction<T> = (a, b) => {
-    if (a[key] > b[key]) {
+    let valueA = a[key] ?? undefined
+    let valueB = b[key] ?? undefined
+
+    // `>` is always false for values such as 1 and 'a', so group them by type.
+    // Empty values go last, because 'undefined' is the last type name.
+    if (typeof valueA !== typeof valueB) {
+      valueA = typeof valueA
+      valueB = typeof valueB
+    }
+
+    if (valueA > valueB) {
       return 1
     }
 
-    if (b[key] > a[key]) {
+    if (valueB > valueA) {
       return -1
     }
 
