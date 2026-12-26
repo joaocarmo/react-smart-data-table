@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import type { ReactNode } from 'react'
 import SmartDataTable, { useSmartDataTableContext } from '.'
 import type { Headers, RowClickFn } from './helpers/functions'
@@ -25,6 +25,72 @@ describe('filter after toggling columns', () => {
     rerender(<SmartDataTable data={rows} withToggles filterValue="grace" />)
 
     expect(screen.getAllByRole('row')).toHaveLength(2)
+  })
+})
+
+describe('filter', () => {
+  const data = [
+    { name: 'Ada', active: true, note: null },
+    { name: 'Alan', active: false, note: 'a note' },
+  ]
+
+  it.each([
+    ['indeed', 'Ada'],
+    ['true', 'none'],
+    ['null', 'none'],
+  ])('should match the text of the cells: %s', (filterValue, expected) => {
+    render(
+      <SmartDataTable
+        data={data}
+        emptyTable="none"
+        filterValue={filterValue}
+        parseBool={{ yesWord: 'Indeed', noWord: 'Nope' }}
+      />,
+    )
+
+    expect(screen.getByText(expected)).toBeInTheDocument()
+    expect(screen.queryByText('Alan')).toBeNull()
+  })
+})
+
+describe('column toggles', () => {
+  it('should tick "Select All" only when all columns are visible', () => {
+    render(
+      <SmartDataTable
+        data={rows}
+        withToggles={{ selectAll: { locale: { unSelectAllWord: 'None' } } }}
+      />,
+    )
+    const selectAll = screen.getByLabelText('None')
+
+    expect(selectAll).toBeChecked()
+
+    fireEvent.click(screen.getByLabelText('Name'))
+    expect(selectAll).not.toBeChecked()
+
+    fireEvent.click(selectAll)
+    expect(selectAll).toBeChecked()
+    expect(screen.getByText('Ada')).toBeInTheDocument()
+
+    fireEvent.click(selectAll)
+    expect(selectAll).not.toBeChecked()
+    expect(screen.queryByText('Ada')).toBeNull()
+  })
+
+  it('should change only the table of the label', () => {
+    render(
+      <>
+        <SmartDataTable data={rows} withToggles />
+        <SmartDataTable data={rows} withToggles />
+      </>,
+    )
+
+    fireEvent.click(screen.getAllByText('Name', { selector: 'label' })[1])
+
+    const [first, second] = screen.getAllByRole('table')
+
+    expect(within(first).queryByText('Ada')).toBeInTheDocument()
+    expect(within(second).queryByText('Ada')).toBeNull()
   })
 })
 
@@ -193,6 +259,15 @@ describe('data from a URL', () => {
     rerender(<SmartDataTable data={rows} loader="Loading" />)
 
     expect(screen.queryByText('Loading')).toBeNull()
+    expect(screen.getByText('Ada')).toBeInTheDocument()
+  })
+
+  it('should show the columns of an array that replaces a loaded URL', async () => {
+    const { rerender } = render(<SmartDataTable data="/one" />)
+
+    await respond['/one']({ data: [{ old: 'one' }] })
+    rerender(<SmartDataTable data={rows} />)
+
     expect(screen.getByText('Ada')).toBeInTheDocument()
   })
 })

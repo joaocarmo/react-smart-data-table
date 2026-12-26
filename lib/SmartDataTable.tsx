@@ -110,7 +110,8 @@ function SmartDataTable<T = utils.UnknownObject>({
     orderedHeaders,
     hideUnordered,
     dataSampling,
-    dynamic,
+    // The columns in the state belong to the last URL
+    dynamic: dynamic || !utils.isString(data),
   })
 
   // Memoized row pipeline
@@ -119,6 +120,7 @@ function SmartDataTable<T = utils.UnknownObject>({
     sorting,
     colProperties,
     filterValue,
+    parseBool,
     activePage,
     perPage,
   })

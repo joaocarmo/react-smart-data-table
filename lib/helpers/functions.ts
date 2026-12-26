@@ -433,6 +433,7 @@ export function filterRowsByValue<T = UnknownObject>(
   value: string,
   rows: T[],
   colProperties: Headers<T>,
+  parseBool: boolean | ParseBool = false,
 ): T[] {
   const lowerValue = value.toLowerCase()
 
@@ -446,7 +447,10 @@ export function filterRowsByValue<T = UnknownObject>(
         continue
       }
 
-      if (String(row[key]).toLowerCase().includes(lowerValue)) {
+      // Match the text that the cell shows
+      const text = getRenderValue({ content: row[key], parseBool })
+
+      if (text.toLowerCase().includes(lowerValue)) {
         return true
       }
     }
@@ -459,12 +463,13 @@ export function filterRows<T = UnknownObject>(
   value: string,
   rows: T[],
   colProperties: Headers<T>,
+  parseBool: boolean | ParseBool = false,
 ): T[] {
   if (!value) {
     return rows
   }
 
-  return filterRowsByValue(value, rows, colProperties)
+  return filterRowsByValue(value, rows, colProperties, parseBool)
 }
 
 export function sliceRowsPerPage<T = UnknownObject>(
