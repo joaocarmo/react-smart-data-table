@@ -65,7 +65,8 @@ When `data` is a string, the component uses it as a URL and loads the data with
 `application/json`.
 
 By default, the rows come from the `data` key of the response. Use `dataKey` for
-another key, or `dataKeyResolver` for a nested one.
+another key, or `dataKeyResolver` for a nested one. The table loads the data
+again only when `data` or `dataKey` changes.
 
 ```jsx
 // Response: { "status": "success", "users": [{ "id": 0 }, { "id": 1 }] }
@@ -110,7 +111,7 @@ const getPosts = (response) => response.results.posts
 > **Performance tip:** Define functions and objects outside your component, or
 > wrap them with `useCallback` or `useMemo`. When your component renders with a
 > new `onRowClick` or `rowClassName`, all rows render again. With a new
-> `dataKeyResolver` or `dataRequestOptions`, the table loads the data again.
+> `headers` object, the table also sorts and filters again.
 
 ### headers
 
@@ -120,7 +121,7 @@ All settings are optional:
 | Name       | Default              | Description                                                                               |
 | :--------- | :------------------- | :---------------------------------------------------------------------------------------- |
 | text       | Created from the key | Column name                                                                               |
-| invisible  | false                | Hides the column                                                                          |
+| invisible  | false                | Hides the column at first. Users can show it again with `withToggles`                     |
 | sortable   | true                 | Lets users sort the column. Can be a compare function. Needs the `sortable` prop          |
 | filterable | true                 | Includes the column in the filter                                                         |
 | isImg      | false                | Always shows the value as an image, for URLs without an image extension. Needs `parseImg` |
@@ -151,11 +152,12 @@ const headers = {
 ### onRowClick
 
 `tableData` holds the filtered and sorted rows of all pages. `rowIndex` is the
-position of the row on the current page.
+position of the row in `tableData`.
 
 ```js
 const onRowClick = (event, { rowData, rowIndex, tableData }) => {
-  console.log(rowData)
+  // Both are the clicked row
+  console.log(rowData, tableData[rowIndex])
 }
 ```
 
@@ -254,8 +256,8 @@ const CustomPaginator = () => {
 }
 ```
 
-`asyncData` and `columns` have values only when `data` is a URL. The `emptyTable`
-and `loader` elements cannot read the state.
+`asyncData` holds the rows, also when `data` is an array. The `emptyTable` and
+`loader` elements cannot read the state.
 
 ## Demos
 

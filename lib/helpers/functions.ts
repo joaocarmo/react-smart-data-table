@@ -324,7 +324,7 @@ export function columnObject<T>(
   key: string,
   headers: Headers<T> = {},
 ): Column<T> {
-  const { text, invisible, sortable, filterable } = { ...headers[key] }
+  const { text, invisible, sortable, filterable, isImg } = { ...headers[key] }
 
   return {
     key,
@@ -332,7 +332,7 @@ export function columnObject<T>(
     invisible: valueOrDefault(invisible, false),
     sortable: valueOrDefault(sortable, true),
     filterable: valueOrDefault(filterable, true),
-    isImg: valueOrDefault(invisible, false),
+    isImg: valueOrDefault(isImg, false),
   }
 }
 

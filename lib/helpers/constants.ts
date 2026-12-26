@@ -9,7 +9,7 @@ export const ERROR_INVALID_DATA =
 export const ERROR_INVALID_RESPONSE =
   'Response type is invalid, expected JSON !'
 export const ERROR_INVALID_SAMPLING_RANGE =
-  'Sampling percentage should be withing the [0, 100] range.'
+  'Sampling percentage should be within the [0, 100] range.'
 export const GENERIC_ERROR_MESSAGE = 'Something went wrong !'
 export const ORDER_ASC = 'ASC'
 export const ORDER_DESC = 'DESC'
@@ -26,6 +26,6 @@ export const defaultHeader = {
   text: '',
   invisible: false,
   sortable: false,
-  filterable: false,
+  filterable: true,
   isImg: false,
 }
