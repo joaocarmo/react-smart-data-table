@@ -1,5 +1,4 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
-import type { ReactNode } from 'react'
 import SmartDataTable, { useSmartDataTableContext } from './index.js'
 import type { Headers, RowClickFn } from './helpers/functions.js'
 
@@ -95,10 +94,9 @@ describe('column toggles', () => {
 })
 
 describe('headers prop', () => {
-  const renderName = (text: string, invisible?: boolean) =>
-    ({
-      name: { transform: (): ReactNode => text, invisible },
-    }) as unknown as Headers<Row>
+  const renderName = (text: string, invisible?: boolean): Headers<Row> => ({
+    name: { transform: () => text, invisible },
+  })
 
   it('should use the current transform function', () => {
     const { rerender } = render(

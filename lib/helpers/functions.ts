@@ -52,7 +52,7 @@ export interface Column<T> {
   transform?: TransformFn<T>
 }
 
-export type Headers<T> = Record<string, Column<T>>
+export type Headers<T> = Record<string, Partial<Column<T>>>
 
 export type Sorting = {
   key: string
