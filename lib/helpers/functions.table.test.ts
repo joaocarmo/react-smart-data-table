@@ -74,7 +74,7 @@ describe('fetchData(), should return remote data', () => {
       'remote data',
       'https://example.com/api/v1/users',
       {
-        dataKeyResolver: (response) => response.results as UnknownObject[],
+        dataKeyResolver: (response) => response.results,
       },
       remoteData.results,
     ],
@@ -82,7 +82,7 @@ describe('fetchData(), should return remote data', () => {
       'remote data with options',
       'https://example.com/api/v1/users',
       {
-        dataKeyResolver: (response) => response.results as UnknownObject[],
+        dataKeyResolver: (response) => response.results,
         options: {
           method: 'post',
           body: JSON.stringify({ page: 2 }),

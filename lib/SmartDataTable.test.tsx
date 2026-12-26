@@ -227,7 +227,7 @@ describe('data from a URL', () => {
     const table = () => (
       <SmartDataTable
         data="/rows"
-        dataKeyResolver={(response) => response.items as Row[]}
+        dataKeyResolver={(response) => response.items}
         dataRequestOptions={{}}
       />
     )

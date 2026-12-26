@@ -72,7 +72,9 @@ export interface RenderOptions {
   parseBool?: boolean | ParseBool
 }
 
-export type KeyResolverFn<T = UnknownObject> = (args: T) => T[]
+// The shape of the response is up to the server, as in `Response.json()`
+// oxlint-disable-next-line typescript/no-explicit-any
+export type KeyResolverFn<T = UnknownObject> = (response: any) => T[]
 
 export interface FetchDataOptions<T = UnknownObject> {
   dataKey?: string
