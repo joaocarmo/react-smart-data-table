@@ -25,7 +25,8 @@ any CSS framework or your own CSS.
 
 ## Installation
 
-The package requires React 19.
+The package requires React 19 and ships only ES modules. To load it with
+`require`, you need Node.js `^20.19` or `>=22.12`.
 
 ```sh
 npm install react-smart-data-table
