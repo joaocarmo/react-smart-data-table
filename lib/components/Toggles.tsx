@@ -1,17 +1,13 @@
-import { useCallback, useRef } from 'react'
+import { useCallback } from 'react'
 import type { FC } from 'react'
-import SelectAll, {
-  ColumnToggleAllFn,
-  SelectAllHandle,
-  SelectAllProps,
-} from './SelectAll'
+import SelectAll, { ColumnToggleAllFn, SelectAllProps } from './SelectAll'
 import * as utils from '../helpers/functions'
 import * as constants from '../helpers/constants'
 import '../css/toggles.css'
 
 type ColumnToggleFn = (key: string) => void
 
-export type TogglesSelectAllProps = boolean | SelectAllProps
+export type TogglesSelectAllProps = boolean | Partial<SelectAllProps>
 
 interface TogglesProps<T = utils.UnknownObject> {
   columns: utils.Column<T>[]
@@ -30,15 +26,10 @@ const Toggles = <T,>({
 }: TogglesProps<T>): ReturnType<FC> => {
   const selectAllProps: Partial<TogglesSelectAllProps> =
     typeof selectAll === 'object' ? selectAll : {}
-  const selectAllRef = useRef<SelectAllHandle>(null)
 
   const handleToggleClick = useCallback(
     ({ target: { value } }) => {
       handleColumnToggle(String(value))
-
-      if (selectAllRef?.current && value) {
-        selectAllRef.current.setUnchecked()
-      }
     },
     [handleColumnToggle],
   )
@@ -62,15 +53,14 @@ const Toggles = <T,>({
               ? selectAllProps?.handleToggleAll
               : handleColumnToggleAll
           }
-          ref={selectAllRef}
+          isChecked={columns.every(({ key }) => isColumnVisible(key))}
         />
       )}
       {columns.map(({ key, text } = constants.defaultHeader) => (
         <span className="rsdt rsdt-column-toggles toggle" key={key}>
-          <label htmlFor={key}>
+          <label>
             <input
               type="checkbox"
-              id={key}
               value={key}
               name={text}
               checked={isColumnVisible(key)}

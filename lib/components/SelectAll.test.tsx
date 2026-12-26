@@ -2,39 +2,35 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import SelectAll from './SelectAll'
 
-const selectAllWord = 'selectAllWord'
-const unSelectAllWord = 'unSelectAllWord'
+const locale = {
+  selectAllWord: 'selectAllWord',
+  unSelectAllWord: 'unSelectAllWord',
+}
 
 describe('SelectAll', () => {
-  it('should function correctly', async () => {
-    render(
-      <SelectAll
-        locale={{
-          selectAllWord,
-          unSelectAllWord,
-        }}
-        handleToggleAll={vi.fn()}
-      />,
-    )
+  it.each([
+    [false, locale.selectAllWord],
+    [true, locale.unSelectAllWord],
+  ])(
+    'should function correctly when isChecked is %s',
+    async (isChecked, text) => {
+      const handleToggleAll = vi.fn()
 
-    const selectAll: HTMLInputElement = screen.getByTestId('select-all')
+      render(
+        <SelectAll
+          locale={locale}
+          handleToggleAll={handleToggleAll}
+          isChecked={isChecked}
+        />,
+      )
 
-    expect(selectAll).toBeInTheDocument()
+      const selectAll = screen.getByLabelText<HTMLInputElement>(text)
 
-    expect(selectAll.checked).toBe(false)
+      expect(selectAll.checked).toBe(isChecked)
 
-    expect(screen.getByText(selectAllWord)).toBeInTheDocument()
+      await userEvent.click(selectAll)
 
-    await userEvent.click(selectAll)
-
-    expect(selectAll.checked).toBe(true)
-
-    expect(screen.getByText(unSelectAllWord)).toBeInTheDocument()
-
-    await userEvent.click(selectAll)
-
-    expect(selectAll.checked).toBe(false)
-
-    expect(screen.getByText(selectAllWord)).toBeInTheDocument()
-  })
+      expect(handleToggleAll).toHaveBeenCalledExactlyOnceWith(isChecked)
+    },
+  )
 })

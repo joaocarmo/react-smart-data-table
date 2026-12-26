@@ -8,6 +8,7 @@ interface UseRowsOptions<T> {
   sorting: Sorting
   colProperties: Headers<T>
   filterValue: string
+  parseBool: boolean | utils.ParseBool
   activePage: number
   perPage: number
 }
@@ -24,6 +25,7 @@ export function useRows<T = UnknownObject>({
   sorting,
   colProperties,
   filterValue,
+  parseBool,
   activePage,
   perPage,
 }: UseRowsOptions<T>): UseRowsResult<T> {
@@ -52,8 +54,8 @@ export function useRows<T = UnknownObject>({
 
   // Layer 4: Filter only when filter changes
   const filteredRows = useMemo(
-    () => utils.filterRows(filterValue, sortedRows, colProperties),
-    [filterValue, sortedRows, colProperties],
+    () => utils.filterRows(filterValue, sortedRows, colProperties, parseBool),
+    [filterValue, sortedRows, colProperties, parseBool],
   )
 
   const totalPages = perPage > 0 ? Math.ceil(filteredRows.length / perPage) : 0

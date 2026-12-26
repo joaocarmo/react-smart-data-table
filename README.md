@@ -149,6 +149,10 @@ const headers = {
 }
 ```
 
+The filter searches the text of the cells, including hidden columns. In a column
+with `transform`, it searches the original value. Set `filterable` to `false` to
+exclude a column.
+
 ### onRowClick
 
 `tableData` holds the filtered and sorted rows of all pages. `rowIndex` is the
