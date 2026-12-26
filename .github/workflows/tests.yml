@@ -12,20 +12,13 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7.0.1
 
-      - name: Enable corepack
-        run: corepack enable
-
-      - name: Use Node.js
-        uses: actions/setup-node@v6
+      - name: Set up pnpm, Node.js and dependencies
+        uses: pnpm/setup@v3.2.0
         with:
-          node-version-file: '.nvmrc'
-          cache: 'pnpm'
-          registry-url: https://registry.npmjs.org/
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+          require-lockfile: true
+          cache: true
 
       - name: Check the typings
         run: pnpm type-check
