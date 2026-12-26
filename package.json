@@ -8,9 +8,14 @@
   "types": "dist/react-smart-data-table.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/react-smart-data-table.d.ts",
-      "import": "./dist/react-smart-data-table.es.js",
-      "require": "./dist/react-smart-data-table.umd.js",
+      "import": {
+        "types": "./dist/react-smart-data-table.d.mts",
+        "default": "./dist/react-smart-data-table.es.js"
+      },
+      "require": {
+        "types": "./dist/react-smart-data-table.d.ts",
+        "default": "./dist/react-smart-data-table.umd.js"
+      },
       "default": "./dist/react-smart-data-table.es.js"
     },
     "./css": "./dist/react-smart-data-table.css",
@@ -25,7 +30,7 @@
   "scripts": {
     "build:docs": "rimraf dist-example && pnpm build:example",
     "build:example": "vite build --config vite.config.example.ts",
-    "build:types": "tsc -p tsconfig.declaration.json && mv dist/index.d.ts dist/react-smart-data-table.d.ts",
+    "build:types": "tsc -p tsconfig.declaration.json && node scripts/build-types.mjs",
     "build": "vite build",
     "clean": "rimraf dist/ dist-example/",
     "dev": "vite",
