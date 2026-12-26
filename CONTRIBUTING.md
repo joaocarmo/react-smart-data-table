@@ -16,9 +16,14 @@ Make use of the _pull request template_ if you don't know where to start.
 
 4. Write unit/functional tests, if possible.
 
+5. After you change a `uses:` line in a workflow, run [`gh actions-lock`][3] and
+   commit `.github/workflows/actions.lock`. Use a full version tag, such as
+   `actions/checkout@v7.0.1`.
+
 ## Code of conduct
 
 Respect the community and follow the guidelines in the [code of conduct][2].
 
 [1]: http://semver.org/
 [2]: ./CODE_OF_CONDUCT.md
+[3]: https://github.com/github/gh-actions-lock
