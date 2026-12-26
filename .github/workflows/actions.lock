@@ -17,10 +17,6 @@ workflows:
     '.github/workflows/publish.yml':
         - 'actions/checkout@v7.0.1'
         - 'pnpm/setup@v3.2.0'
-    '.github/workflows/release.yml':
-        - 'actions/checkout@v7.0.1'
-        - 'benc-uk/workflow-dispatch@v1.3.3'
-        - 'pnpm/setup@v3.2.0'
     '.github/workflows/tests.yml':
         - 'actions/checkout@v7.0.1'
         - 'github/gh-actions-lock@verify/v0.5.1'
@@ -53,11 +49,6 @@ dependencies:
         repo_id: 496012378
         uses:
             - 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a'
-    'benc-uk/workflow-dispatch@v1.3.3':
-        ref: 'v1.3.3'
-        commit: 'sha1-d004979be141727c7a17c28f603e2facc40d0855'
-        owner_id: 14982936
-        repo_id: 278745987
     'dependabot/fetch-metadata@v3.1.0':
         ref: 'v3.1.0'
         commit: 'sha1-25dd0e34f4fe68f24cc83900b1fe3fe149efef98'
