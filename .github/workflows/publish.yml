@@ -15,7 +15,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
         with:
-          token: ${{ secrets.GH_PAT }}
+          persist-credentials: false
           ref: 'main'
 
       - name: Set up pnpm, Node.js and dependencies
