@@ -37,14 +37,18 @@ export function useAsyncData<T = UnknownObject>({
     hideUnordered,
     dataSampling,
   })
-  latestRef.current = {
-    dataKeyResolver,
-    dataRequestOptions,
-    headers,
-    orderedHeaders,
-    hideUnordered,
-    dataSampling,
-  }
+
+  // Runs before the effect below, so that one always reads the current props
+  useEffect(() => {
+    latestRef.current = {
+      dataKeyResolver,
+      dataRequestOptions,
+      headers,
+      orderedHeaders,
+      hideUnordered,
+      dataSampling,
+    }
+  })
 
   useEffect(() => {
     if (!utils.isString(data)) {

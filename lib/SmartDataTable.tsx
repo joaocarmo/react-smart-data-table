@@ -244,7 +244,7 @@ function SmartDataTable<T = utils.UnknownObject>({
 
   const renderBody = (): ReactNode => {
     const tableRows = visibleRows.map((row, idx) => (
-      // eslint-disable-next-line @eslint-react/no-array-index-key -- rows have no guaranteed unique ID in generic data tables
+      // oxlint-disable-next-line react/no-array-index-key -- rows have no guaranteed unique ID in generic data tables
       <ErrorBoundary key={`row-${idx}`}>
         <DataRow<T>
           row={row}
