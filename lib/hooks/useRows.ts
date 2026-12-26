@@ -13,7 +13,9 @@ interface UseRowsOptions<T> {
 }
 
 interface UseRowsResult<T> {
+  currentPage: number
   filteredRows: T[]
+  totalPages: number
   visibleRows: T[]
 }
 
@@ -54,11 +56,15 @@ export function useRows<T = UnknownObject>({
     [filterValue, sortedRows, colProperties],
   )
 
+  const totalPages = perPage > 0 ? Math.ceil(filteredRows.length / perPage) : 0
+  // `activePage` can be past the last page after `perPage` or the data changes
+  const currentPage = Math.min(activePage, totalPages || 1)
+
   // Layer 5: Slice for pagination
   const visibleRows = useMemo(
-    () => utils.sliceRowsPerPage(filteredRows, activePage, perPage),
-    [filteredRows, activePage, perPage],
+    () => utils.sliceRowsPerPage(filteredRows, currentPage, perPage),
+    [filteredRows, currentPage, perPage],
   )
 
-  return { filteredRows, visibleRows }
+  return { currentPage, filteredRows, totalPages, visibleRows }
 }

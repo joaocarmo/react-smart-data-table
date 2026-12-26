@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react'
-import type { MouseEvent, ReactNode } from 'react'
+import type { KeyboardEvent, MouseEvent, ReactNode } from 'react'
 import cx from 'clsx'
 import DataRow from './components/DataRow'
 import ErrorBoundary from './components/ErrorBoundary'
@@ -114,7 +114,7 @@ function SmartDataTable<T = utils.UnknownObject>({
   })
 
   // Memoized row pipeline
-  const { filteredRows, visibleRows } = useRows<T>({
+  const { currentPage, filteredRows, totalPages, visibleRows } = useRows<T>({
     resolvedData,
     sorting,
     colProperties,
@@ -124,8 +124,14 @@ function SmartDataTable<T = utils.UnknownObject>({
   })
 
   const contextValue = useMemo(
-    () => ({ ...state, asyncData: resolvedData, colProperties, columns }),
-    [state, resolvedData, colProperties, columns],
+    () => ({
+      ...state,
+      activePage: currentPage,
+      asyncData: resolvedData,
+      colProperties,
+      columns,
+    }),
+    [state, currentPage, resolvedData, colProperties, columns],
   )
 
   // Stable callbacks
@@ -182,12 +188,6 @@ function SmartDataTable<T = utils.UnknownObject>({
     [onRowClick],
   )
 
-  // Pagination: totalPages computed inline (fixes stale HOC bug)
-  const totalPages = useMemo(
-    () => (perPage > 0 ? Math.ceil(filteredRows.length / perPage) : 0),
-    [filteredRows.length, perPage],
-  )
-
   // Memoized toggle-all for current columns
   const toggleAll = useMemo(
     () => handleColumnToggleAll(columns),
@@ -212,7 +212,13 @@ function SmartDataTable<T = utils.UnknownObject>({
       <i
         className={cx('rsdt', sortingIcon)}
         onClick={() => handleSortChange(column)}
-        onKeyDown={() => handleSortChange(column)}
+        onKeyDown={(event: KeyboardEvent<HTMLElement>) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            // Space also scrolls the page
+            event.preventDefault()
+            handleSortChange(column)
+          }
+        }}
         role="button"
         tabIndex={0}
         aria-label="sorting column"
@@ -294,7 +300,7 @@ function SmartDataTable<T = utils.UnknownObject>({
       <ErrorBoundary>
         <PaginatorComponent
           totalPages={totalPages}
-          activePage={activePage}
+          activePage={currentPage}
           onPageChange={handleOnPageChange}
         />
       </ErrorBoundary>

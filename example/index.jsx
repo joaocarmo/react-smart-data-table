@@ -84,7 +84,9 @@ const DeleteButton = ({ handleDelete }) => (
     className={sematicUI.deleteIcon}
     style={{ cursor: 'pointer' }}
     onClick={handleDelete}
-    onKeyDown={handleDelete}
+    onKeyDown={(e) => {
+      if (e.key === 'Enter' || e.key === ' ') handleDelete(e)
+    }}
     role="button"
     tabIndex="0"
     aria-label="delete row"
@@ -100,6 +102,7 @@ class AppDemo extends PureComponent {
       apiUrl: 'https://randomuser.me/api/?results=100',
       apiUrlNew: 'https://randomuser.me/api/?results=100',
       dataKey: 'results',
+      dataKeyNew: 'results',
       numResults: 10,
       data: [],
       dataSampling: 0,
@@ -148,8 +151,8 @@ class AppDemo extends PureComponent {
   }
 
   handleNewApiUrl() {
-    const { apiUrlNew } = this.state
-    this.setState({ apiUrl: apiUrlNew })
+    const { apiUrlNew, dataKeyNew } = this.state
+    this.setState({ apiUrl: apiUrlNew, dataKey: dataKeyNew })
   }
 
   handleDelete(event, _idx, row) {
@@ -255,8 +258,7 @@ class AppDemo extends PureComponent {
   onRowClick(event, { rowData, rowIndex, tableData }) {
     const { showOnRowClick } = this.state
     if (showOnRowClick) {
-      const { fullName, name, id } = rowData
-      let value = fullName || name || id
+      let value = rowData.fullName || rowData['name.first']
       if (!value) {
         const [key] = Object.keys(rowData)
         value = `${key}: ${rowData[key]}`
@@ -277,6 +279,7 @@ class AppDemo extends PureComponent {
       changeOrder,
       data,
       dataKey,
+      dataKeyNew,
       dataSampling,
       filterValue,
       hideUnordered,
@@ -357,22 +360,24 @@ class AppDemo extends PureComponent {
           <div className={sematicUI.checkbox}>
             <input
               type="checkbox"
+              id="showOnRowClick"
               name="showOnRowClick"
               onChange={this.handleCheckboxChange}
               checked={showOnRowClick}
             />
-            <label>Show alert on row click</label>
+            <label htmlFor="showOnRowClick">Show alert on row click</label>
           </div>
           {divider}
           {!useApi && (
             <div className={sematicUI.checkbox}>
               <input
                 type="checkbox"
+                id="changeOrder"
                 name="changeOrder"
                 onChange={this.handleCheckboxChange}
                 checked={changeOrder}
               />
-              <label>Change header order</label>
+              <label htmlFor="changeOrder">Change header order</label>
             </div>
           )}
           {divider}
@@ -408,8 +413,8 @@ class AppDemo extends PureComponent {
             <div className={sematicUI.input} style={{ width: '10%' }}>
               <input
                 type="text"
-                name="dataKey"
-                value={dataKey}
+                name="dataKeyNew"
+                value={dataKeyNew}
                 placeholder="data key"
                 onChange={this.handleOnChange}
               />
@@ -425,7 +430,7 @@ class AppDemo extends PureComponent {
             </button>
           </div>
         )}
-        {changeOrder && (
+        {!useApi && changeOrder && (
           <div className={sematicUI.segment}>
             {orderedHeaders.map((header, idx) => (
               <div key={header} style={{ marginBottom: '4px' }}>

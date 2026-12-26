@@ -84,6 +84,38 @@ describe('onRowClick', () => {
   })
 })
 
+describe('pagination', () => {
+  it('should show the last page when the active page no longer exists', () => {
+    const { rerender } = render(<SmartDataTable data={rows} perPage={1} />)
+
+    fireEvent.click(screen.getByRole('button', { name: '>>' }))
+    rerender(<SmartDataTable data={rows} perPage={2} />)
+
+    expect(screen.getByText('Grace')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '2' })).toHaveClass('active')
+
+    rerender(<SmartDataTable data={rows.slice(0, 2)} perPage={2} />)
+
+    expect(screen.getByText('Ada')).toBeInTheDocument()
+  })
+})
+
+describe('sorting with the keyboard', () => {
+  it('should sort only with Enter and Space', () => {
+    render(<SmartDataTable data={rows} sortable />)
+    const icon = screen.getAllByRole('button', { name: 'sorting column' })[0]
+
+    fireEvent.keyDown(icon, { key: 'Tab' })
+    expect(icon).toHaveClass('rsdt-sortable-icon')
+
+    fireEvent.keyDown(icon, { key: 'Enter' })
+    expect(icon).toHaveClass('rsdt-sortable-asc')
+
+    fireEvent.keyDown(icon, { key: ' ' })
+    expect(icon).toHaveClass('rsdt-sortable-desc')
+  })
+})
+
 describe('useSmartDataTableContext()', () => {
   it('should return the rows and columns of an array', () => {
     const Summary = () => {
