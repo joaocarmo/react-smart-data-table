@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import type { Dispatch } from 'react'
 import type { TableReducerAction } from './useTableReducer'
 import type { Column, UnknownObject } from '../helpers/functions'
@@ -38,8 +38,8 @@ export function useAsyncData<T = UnknownObject>({
     dataSampling,
   })
 
-  // Runs before the effect below, so that one always reads the current props
-  useEffect(() => {
+  // A layout effect: a response can arrive before passive effects run
+  useLayoutEffect(() => {
     latestRef.current = {
       dataKeyResolver,
       dataRequestOptions,
