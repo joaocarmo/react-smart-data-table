@@ -1,5 +1,7 @@
 # Changelog
 
+For changes after 0.16.0, see the [GitHub releases][releases].
+
 ## 0.16.0
 
 > Jun 21, 2022
@@ -336,7 +338,7 @@ changes. If this breaks your app, keep using the previous version.
 
 > Aug 1, 2018
 
-## Bug fixes
+### Bug Fixes
 
 - When filtering by value, reset the page (pagination) back to 1
 
@@ -509,3 +511,5 @@ changes. If this breaks your app, keep using the previous version.
 
 - Created the index export and wrote the basic react component structure
 - Created the environment for proper development and testing
+
+[releases]: https://github.com/joaocarmo/react-smart-data-table/releases

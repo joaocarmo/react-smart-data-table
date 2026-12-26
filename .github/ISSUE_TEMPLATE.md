@@ -1,19 +1,15 @@
-### Expected Behavior
+### Expected behavior
 
-<!-- {Please write here} -->
+### Actual behavior
 
-### Actual Behavior
+### Steps to reproduce
 
-<!-- {Please write here} -->
+<!-- Include the code or data needed to see the problem -->
 
-### Steps to Reproduce
+### Screenshots
 
-<!-- {Please write here, including precondition(s)} -->
+<!-- Optional -->
 
-### Screenshot(s)
+### Your environment
 
-<!-- {Please add here, if relevant} -->
-
-### Your Environment
-
-<!-- {Add all relevant specs} -->
+<!-- Versions of react-smart-data-table, React and your browser -->
