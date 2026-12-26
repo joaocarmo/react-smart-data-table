@@ -21,6 +21,12 @@ jobs:
           require-lockfile: true
           cache: true
 
+      - name: Lint the code
+        run: pnpm lint
+
+      - name: Check the formatting
+        run: pnpm pretty
+
       - name: Check the typings
         run: pnpm type-check
 
