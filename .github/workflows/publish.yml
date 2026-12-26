@@ -1,32 +1,57 @@
 name: Publish
 
 on:
-  workflow_dispatch:
+  release:
+    types: [published]
 
 permissions:
-  id-token: write # Required for OIDC
   contents: read
 
 jobs:
+  checks:
+    uses: ./.github/workflows/tests.yml
+
   publish-npm:
+    needs: checks
     runs-on: ubuntu-latest
 
+    permissions:
+      id-token: write # Required for npm trusted publishing (OIDC)
+      contents: read
+
     steps:
+      # The history of main is needed for the check below
       - name: Checkout
         uses: actions/checkout@v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
-          ref: 'main'
 
+      - name: Check that the tagged commit is on main
+        run: |
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::The release tag must point to a commit on main"
+            exit 1
+          fi
+
+      # No cache: a restored store could inject poisoned packages into the release
       - name: Set up pnpm, Node.js and dependencies
         uses: pnpm/setup@v3.2.0
         with:
           require-lockfile: true
+
+      - name: Set the version from the release tag
+        env:
+          TAG_NAME: ${{ github.event.release.tag_name }}
+        run: pnpm version "$TAG_NAME" --no-git-tag-version
 
       - name: Build
         run: |
           pnpm build
           pnpm build:types
 
-      - name: Publish to NPM
-        run: pnpm publish
+      # The checkout is a detached HEAD with the version change uncommitted
+      - name: Publish to npm
+        env:
+          DIST_TAG: ${{ github.event.release.prerelease && 'next' || 'latest' }}
+        run: pnpm publish --no-git-checks --tag "$DIST_TAG"
