@@ -11,7 +11,10 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/react-smart-data-table.es.js"
     },
-    "./css": "./dist/react-smart-data-table.css",
+    "./css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/react-smart-data-table.css"
+    },
     "./dist/react-smart-data-table.css": "./dist/react-smart-data-table.css"
   },
   "directories": {
