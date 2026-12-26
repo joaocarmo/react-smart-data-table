@@ -1,20 +1,36 @@
 # Contributing
 
-All contributions are welcome, even without prior discussion. In the event of
-the later, please make sure to create a very clear and summarized _pull
-request_.
+All contributions are welcome. You do not need to discuss a change first, but
+then describe it clearly in the pull request.
 
-## Pull Request Process
+## Development
 
-Make use of the _pull request template_ if you don't know where to start.
+Use the Node.js version in `.nvmrc` and the pnpm version in `package.json`.
 
-1. Let's try to follow the versioning scheme of [SemVer][1].
+```sh
+pnpm install
+pnpm start
+```
 
-2. Update the relevant docs whenever necessary, e.g. _README.md_.
+The example opens at `http://localhost:3000/`.
 
-3. When introducing breaking changes, make a _very good_ case for it.
+## Pull requests
 
-4. Write unit/functional tests, if possible.
+1. Add tests for your change, if possible.
+
+2. Update the docs that your change affects, such as `README.md`.
+
+3. Avoid breaking changes. If you need one, explain why. Versions follow
+   [SemVer][1].
+
+4. Run the checks:
+
+   ```sh
+   pnpm lint
+   pnpm type-check
+   pnpm test
+   pnpm pretty
+   ```
 
 5. After you change a `uses:` line in a workflow, run [`gh actions-lock`][3] and
    commit `.github/workflows/actions.lock`. Use a full version tag, such as
@@ -25,8 +41,9 @@ Make use of the _pull request template_ if you don't know where to start.
 The release tag is the only source of the version. On `main`, the version in
 `package.json` stays at `0.0.0-development`.
 
-1. Create a GitHub release on `main` with a tag such as `v1.2.3` and publish it.
-   A tag on another branch fails the workflow.
+1. Create a GitHub release on `main` with a tag such as `v1.2.3`. Describe the
+   changes in the release notes, then publish it. A tag on another branch fails
+   the workflow.
 
 2. The `Publish` workflow runs the tests on the tagged commit, sets the version
    from the tag, builds and publishes to npm. A pre-release gets the npm tag
@@ -36,8 +53,8 @@ The release tag is the only source of the version. On `main`, the version in
 
 ## Code of conduct
 
-Respect the community and follow the guidelines in the [code of conduct][2].
+Follow the [code of conduct][2].
 
-[1]: http://semver.org/
+[1]: https://semver.org/
 [2]: ./CODE_OF_CONDUCT.md
 [3]: https://github.com/github/gh-actions-lock

@@ -4,42 +4,28 @@
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-v2.0%20adopted-ff69b4.svg)][contributor]
 ![Workflow Status](https://github.com/joaocarmo/react-smart-data-table/workflows/Tests/badge.svg)
 
-A smart data table component for React.js meant to be configuration free,
-batteries included.
-
-## About
-
-This is meant to be a _zero configuration_ data table component for React.js
-in the spirit of _plug and play_.
-
-Just feed it an array of equal JSON objects and it will create a template free
-table that can be customized easily with any framework (or custom CSS).
+A data table component for React that needs no configuration. Pass it an array
+of objects with the same keys and it creates the table. You can style it with
+any CSS framework or your own CSS.
 
 ## Features
 
-It supports:
-
-1. Humanized column names based on object keys
-1. Sortable columns
-   - Accepts a custom sort `compareFn` function
-1. Rows filtering / searchable
-1. Search term highlight in the results
-1. Column visibility toggles
-1. Automatic pagination
-1. Server-side/remote data
-1. Control over row clicks
-1. Smart data rendering
-   - URLs and E-Mail addresses rendered as the _href_ in an _anchor_ tag
-     `<a />`
-   - _boolean_ value parsing to yes/no word
-   - Image URLs rendered as the _src_ for an image tag `<img />`
-1. Custom override if the default behavior is unwanted for some columns
-1. Custom components
-   - Paginator
-1. Control the order of the columns
-   - Using the above, it's also possible to select which columns to display
+- Readable column names, created from the object keys
+- Column sorting, with an optional compare function for each column
+- Row filtering, with the search term highlighted
+- Column order and visibility, with optional toggles
+- Pagination, with an optional custom component
+- Data from an array or a URL
+- Row click handler and row class names
+- Optional rendering of:
+  - URLs and email addresses as links
+  - Image URLs as images
+  - Booleans as words, such as "Yes" and "No"
+- Custom rendering for each column
 
 ## Installation
+
+The package requires React 19.
 
 ```sh
 npm install react-smart-data-table
@@ -49,176 +35,160 @@ npm install react-smart-data-table
 pnpm add react-smart-data-table
 ```
 
-There is some very basic styling you can use to get started. You can also copy
-the file and use it as the basis for your own theme.
+The basic styles are optional. You can also copy the file and use it as a base
+for your own theme.
 
 ```js
-// Import basic styling
-import 'react-smart-data-table/dist/react-smart-data-table.css'
+import 'react-smart-data-table/css'
 ```
 
-## Context
-
-You can access the SmartDataTable's internal context in your own component by
-using the `useSmartDataTableContext` hook.
-
-**Note:** You must be within the context of `SmartDataTable`, e.g. passing a
-custom component to `emptyTable`, `loading`, or `paginator`.
+## Usage
 
 ```jsx
-import { useSmartDataTableContext } from 'react-smart-data-table'
+import { createRoot } from 'react-dom/client'
+import SmartDataTable from 'react-smart-data-table'
 
-const MyComponent = () => {
-  const { columns, data } = useSmartDataTableContext()
+const data = [
+  { id: 1, fullName: 'Ada Lovelace', address: { city: 'London' } },
+  { id: 2, fullName: 'Alan Turing', address: { city: 'Manchester' } },
+]
 
-  return (
-    <div>
-      <h3>My Component</h3>
-      <p>Columns: {columns.length}</p>
-      <p>Rows: {data.length}</p>
-    </div>
-  )
-}
+createRoot(document.getElementById('app')).render(
+  <SmartDataTable data={data} name="test-table" sortable />,
+)
+```
+
+### Load data from a URL
+
+When `data` is a string, the component uses it as a URL and loads the data with
+[fetch][fetch]. The response must be JSON, with the content type
+`application/json`.
+
+By default, the rows come from the `data` key of the response. Use `dataKey` for
+another key, or `dataKeyResolver` for a nested one.
+
+```jsx
+// Response: { "status": "success", "users": [{ "id": 0 }, { "id": 1 }] }
+<SmartDataTable data="/api/v1/user" dataKey="users" />
+
+// Response: { "status": "success", "results": { "posts": [{ "id": 0 }] } }
+const getPosts = (response) => response.results.posts
+
+<SmartDataTable data="/api/v1/post" dataKeyResolver={getPosts} />
 ```
 
 ## Props
 
-| Name               | Default               | Type                  | Description                                                       |
-| :----------------- | :-------------------- | :-------------------- | :---------------------------------------------------------------- |
-| data               | []                    | {array&#124;string}   | An array of plain objects (can be nested) or a URL                |
-| dataKey            | 'data'                | {string}              | The object key where the async data is available                  |
-| dataKeyResolver    | _null_                | {function}            | Supply a function to extract the data from the async response     |
-| dataRequestOptions | {}                    | {object}              | Fetch API options passed directly into the async request call     |
-| dataSampling       | 0                     | {number}              | **Percentage** of the data to sample before computing the headers |
-| dynamic            | false                 | {boolean}             | Use this if your column structure changes dynamically             |
-| emptyTable         | _null_                | {element}             | Pass a renderable object to render when there is no data          |
-| filterValue        | ''                    | {string}              | Filters all columns by its value                                  |
-| headers            | {}                    | {object}              | The object that overrides default column behavior                 |
-| hideUnordered      | false                 | {boolean}             | Hides all the columns not passed to _orderedHeaders_              |
-| loader             | _null_                | {element}             | Element to be rendered while fetching async data                  |
-| name               | 'reactsmartdatatable' | {string}              | The name for the table                                            |
-| onRowClick         | _undefined_           | {function}            | If present, it will execute on every row click                    |
-| orderedHeaders     | []                    | {array}               | An ordered array of the column keys                               |
-| paginator          | _elements_            | {element}             | Pass a renderable object to handle the table pagination           |
-| parseBool          | false                 | {boolean&#124;object} | When true, boolean values will be converted to Yes/No             |
-| parseImg           | false                 | {boolean&#124;object} | When true, image URLs will be rendered as an _img_ tag            |
-| perPage            | 0                     | {number}              | Paginates the results with the value as rows per page             |
-| rowClassName       | _undefined_           | {function}            | If present, returns a className string for each row               |
-| sortable           | false                 | {boolean}             | Enables the columns of the table to be sortable                   |
-| withFooter         | false                 | {boolean}             | Copy the header to the footer                                     |
-| withHeader         | true                  | {boolean}             | Can be used to disable the rendering of column headers            |
-| withLinks          | false                 | {boolean}             | Converts e-mails and url addresses to links                       |
-| withToggles        | false                 | {boolean&#124;object} | Enables the column visibility toggles                             |
+| Name               | Default               | Type                  | Description                                                                         |
+| :----------------- | :-------------------- | :-------------------- | :---------------------------------------------------------------------------------- |
+| className          | ''                    | string                | Class name of the table                                                             |
+| data               |                       | array &#124; string   | Array of objects, which can be nested, or a URL                                     |
+| dataKey            | 'data'                | string                | Key of the response that holds the rows. Use `''` when the response is the array    |
+| dataKeyResolver    | null                  | function              | Gets the response and returns the rows. Replaces `dataKey`                          |
+| dataRequestOptions | {}                    | object                | Options for `fetch`                                                                 |
+| dataSampling       | 0                     | number                | Percentage of the rows used to find the columns. With 0, only the first row is used |
+| dynamic            | false                 | boolean               | With a URL, updates the columns when props such as `orderedHeaders` change          |
+| emptyTable         | null                  | element               | Shown when there are no rows                                                        |
+| filterValue        | ''                    | string                | Shows only the rows that contain this text                                          |
+| headers            | {}                    | object                | Settings for each column, see [headers](#headers)                                   |
+| hideUnordered      | false                 | boolean               | Hides the columns that are not in `orderedHeaders`                                  |
+| loader             | null                  | element               | Shown while the data loads from a URL                                               |
+| name               | 'reactsmartdatatable' | string                | Name of the table, set as `data-table-name`                                         |
+| onRowClick         |                       | function              | Called when a row is clicked, see [onRowClick](#onrowclick)                         |
+| orderedHeaders     | []                    | array                 | Column keys in the order to show them                                               |
+| paginator          | built-in              | component             | Custom pagination, see [paginator](#paginator)                                      |
+| parseBool          | false                 | boolean &#124; object | Shows booleans as words, see [parseBool](#parsebool)                                |
+| parseImg           | false                 | boolean &#124; object | Shows image URLs as images, see [parseImg](#parseimg)                               |
+| perPage            | 0                     | number                | Rows per page. With 0, there is no pagination                                       |
+| rowClassName       |                       | function              | Returns the class name of a row, see [rowClassName](#rowclassname)                  |
+| sortable           | false                 | boolean               | Lets users sort the columns                                                         |
+| withFooter         | false                 | boolean               | Repeats the header in the footer                                                    |
+| withHeader         | true                  | boolean               | Shows the header                                                                    |
+| withLinks          | false                 | boolean               | Shows URLs and email addresses as links                                             |
+| withToggles        | false                 | boolean &#124; object | Shows the column toggles, see [withToggles](#withtoggles)                           |
 
-> **Performance tip:** Function props (`onRowClick`, `rowClassName`,
-> `dataKeyResolver`) are called on every render cycle. Wrap them with
-> `useCallback` to keep row memoization effective and avoid unnecessary
-> re-renders.
-
-### emptyTable
-
-```jsx
-// Any renderable object can be passed
-const emptyTable = <div>There is no data available at the time.</div>
-```
+> **Performance tip:** Define functions and objects outside your component, or
+> wrap them with `useCallback` or `useMemo`. When your component renders with a
+> new `onRowClick` or `rowClassName`, all rows render again. With a new
+> `dataKeyResolver` or `dataRequestOptions`, the table loads the data again.
 
 ### headers
 
-```js
-/*
-  Use the following structure to overwrite the default behavior for columns
-  Undefined column keys will present the default behavior
-    text:       Humanized text based on the column key name
-    invisible:  Columns are visible by default
-    sortable:   Columns are sortable by default
-    filterable: Columns are filterable by default
-    isImg:      Will force the render as an image, e.g. for dynamic URLs
-    transform:  Allows the custom rendering of the cells content
-                Should be a function and these are the arguments passed:
-                  (value, index, row)
-                The index is the position of the row as being rendered and
-                not the index of the row in the original data
-  Nested structures can be defined by a string-dot representation
-    'key1.key2.key3.[...].key99'
-*/
+Each key is a column key. Use dots for nested data, such as `'address.city'`.
+All settings are optional:
+
+| Name       | Default              | Description                                                                               |
+| :--------- | :------------------- | :---------------------------------------------------------------------------------------- |
+| text       | Created from the key | Column name                                                                               |
+| invisible  | false                | Hides the column                                                                          |
+| sortable   | true                 | Lets users sort the column. Can be a compare function. Needs the `sortable` prop          |
+| filterable | true                 | Includes the column in the filter                                                         |
+| isImg      | false                | Always shows the value as an image, for URLs without an image extension. Needs `parseImg` |
+| transform  |                      | Returns the cell content from `(value, index, row)`. `index` is the position on the page  |
+
+```jsx
 const headers = {
-  columnKey: {
-    text: 'Column 1',
-    invisible: false,
-    sortable: true,
-    filterable: true,
+  fullName: {
+    text: 'Name',
+    sortable: (a, b) => a.fullName.localeCompare(b.fullName),
   },
-  'nested.columnKey': {
-    text: 'Nested Column',
-    invisible: false,
-    sortable: (a, b) => b['nested.columnKey'] - a['nested.columnKey'],
-    filterable: true,
+  'address.city': {
+    text: 'City',
+    filterable: false,
   },
-  // If a dummy column is inserted into the data, it can be used to customize
-  // the table by allowing actions per row to be implemented, for example
-  tableActions: {
+  // A key that is not in the data adds a column, for example for row actions
+  actions: {
     text: 'Actions',
-    invisible: false,
     sortable: false,
     filterable: false,
-    transform: (value, index, row) => {
-      // The following results should be identical
-      console.log(value, row.tableActions)
-      // Example of table actions: Delete row from data by row index
-      return <button onClick={() => deleteRow(row)}>Delete Row</button>
-    },
+    transform: (value, index, row) => (
+      <button onClick={() => deleteRow(row.id)}>Delete</button>
+    ),
   },
 }
 ```
 
-### onRowClick()
+### onRowClick
+
+`tableData` holds the filtered and sorted rows of all pages. `rowIndex` is the
+position of the row on the current page.
 
 ```js
 const onRowClick = (event, { rowData, rowIndex, tableData }) => {
-  // The following results should be identical
-  console.log(rowData, tableData[rowIndex])
+  console.log(rowData)
 }
 ```
 
-### rowClassName()
+### rowClassName
 
 ```js
-// Return a className string for each row's <tr> element
-const rowClassName = (rowData, rowIndex) => {
-  // rowIndex is zero-based, so the 1st row (index 0) is odd
-  return rowIndex % 2 === 0 ? 'odd-row' : 'even-row'
-}
+// rowIndex starts at 0 on each page
+const rowClassName = (rowData, rowIndex, tableData) =>
+  rowIndex % 2 === 0 ? 'odd-row' : 'even-row'
 ```
 
 ### paginator
 
-The _CustomComponent_ passed down as a prop will be rendered with the following
-props which can be used to perform all the necessary calculations and makes it
-fully compatible with Semantic UI's [Pagination][pagination]
-component.
+Your component gets the props below. They match the [Pagination][pagination]
+component of Semantic UI.
 
 ```jsx
-const CustomComponent = ({
-  activePage, totalPages, onPageChange,
-}) => (/* ... */)
+const CustomPaginator = ({ activePage, totalPages, onPageChange }) => (
+  <button
+    disabled={activePage === totalPages}
+    onClick={(event) => onPageChange(event, { activePage: activePage + 1 })}
+  >
+    Next
+  </button>
+)
 
-<SmartDataTable
-  // ...
-  paginator={CustomComponent}
-/>
-
-// To change the page, call the onPageChange function with the next activePage
-
-<MyCustomElement
-  // ...
-  onClick={(e) => onPageChange(e, { activePage: nextActivePage })}
-/>
+<SmartDataTable data={data} perPage={10} paginator={CustomPaginator} />
 ```
 
 ### parseBool
 
 ```js
-// Default
+// Default words
 const parseBool = {
   yesWord: 'Yes',
   noWord: 'No',
@@ -228,196 +198,86 @@ const parseBool = {
 ### parseImg
 
 ```js
-// You can pass a regular style object that will be passed down to <img />
-// Or a Class Name
+// Passed to <img />
 const parseImg = {
-  style: {
-    border: '1px solid #ddd',
-    borderRadius: '4px',
-    padding: '5px',
-    width: '150px',
-  },
-  className: 'my-custom-image-style',
+  style: { width: '150px' },
+  className: 'my-image',
 }
 ```
 
 ### orderedHeaders / hideUnordered
 
-If you want to control the order of the columns, simply pass an array containing
-the keys in the desired order. All the omitted headers will be appended
-afterwards unpredictably. Additionally, you can pass the _hideUnordered_ in
-order to render only the headers in _orderedHeaders_ and hide the remaining.
+The columns in `orderedHeaders` come first. The other columns follow in the order
+of the data, unless you set `hideUnordered`.
 
-```js
-const hideUnordered = true
-
-const orderedHeaders = [
-  'key1',
-  'key2.subkey3',
-  ...
-]
+```jsx
+<SmartDataTable
+  data={data}
+  orderedHeaders={['fullName', 'address.city']}
+  hideUnordered
+/>
 ```
 
 ### withToggles
 
-You can control the _Toggles_ by passing an object with the following structure:
+```js
+// Column toggles with a "Select All" checkbox
+const withToggles = { selectAll: true }
 
-```ts
-// Default toggles enabled
-const withToggles = true
-
-// Default toggles enabled with default select all
+// Custom text for the checkbox
 const withToggles = {
-  selectAll: true,
-}
-
-// Toggles with a custom locale
-const withToggles = {
-  // The options to be passed as props to the `SelectAll` component
   selectAll: {
-    // The text to be displayed in the Select All input
     locale: {
-      // The default label for the `unchecked` state
       selectAllWord: 'Select All',
-      // The default label for the `checked` state
       unSelectAllWord: 'Unselect All',
-    },
-    // You should not need to use this, but it is here for completeness
-    handleToggleAll: (isChecked: boolean): void => {
-      // ...
     },
   },
 }
 ```
 
-## Examples
+## Context
 
-### Async data loading (fetch)
-
-By passing a string to the `data` prop, the component will interpret it as an
-URL and try to load the data from that location using _[fetch][fetch]_. If a
-successful request is returned, the data will be extracted from the response
-object. By default, it will grab the `data` key from the response. If it's in a
-different key, you can specify it with the `dataKey` prop. Just in case it's
-not a first-level attribute, you can supply a custom function to locate the
-data using the `dataKeyResolver` prop.
-
-`response from /api/v1/user`
-
-```json
-{
-  "status": "success",
-  "message": "",
-  "users": [{ "id": 0, "other": "..." }, { "id": 1, "other": "..." }, "..."]
-}
-```
-
-`response from /api/v1/post`
-
-```json
-{
-  "status": "success",
-  "message": "",
-  "results": {
-    "posts": [{ "id": 0, "other": "..." }, { "id": 1, "other": "..." }, "..."]
-  }
-}
-```
-
-`component`
+A custom `paginator` can read the state of the table with the
+`useSmartDataTableContext` hook:
 
 ```jsx
-// Using `dataKey`
-<SmartDataTable
-  data="/api/v1/user"
-  dataKey="users"
-  name="test-table"
-/>
+import { useSmartDataTableContext } from 'react-smart-data-table'
 
-// Using `dataKeyResolver`
-<SmartDataTable
-  data="/api/v1/post"
-  dataKeyResolver={(response) => response.results.posts}
-  name="test-table"
-/>
-```
+const CustomPaginator = () => {
+  const { activePage, sorting } = useSmartDataTableContext()
 
-### Simple sortable table
-
-```jsx
-import { faker } from '@faker-js/faker'
-import { createRoot } from 'react-dom/client'
-import SmartDataTable from 'react-smart-data-table'
-
-const testData = []
-const numResults = 100
-
-for (let i = 0; i < numResults; i++) {
-  testData.push({
-    _id: i,
-    fullName: faker.person.fullName(),
-    'email.address': faker.internet.email(),
-    phone_number: faker.phone.number(),
-    address: {
-      city: faker.location.city(),
-      state: faker.location.state(),
-      country: faker.location.country(),
-    },
-  })
+  return (
+    <p>
+      Page {activePage}, sorted by {sorting.key || 'nothing'}
+    </p>
+  )
 }
-
-createRoot(document.getElementById('app')).render(
-  <SmartDataTable
-    data={testData}
-    name="test-table"
-    className="ui compact selectable table"
-    sortable
-  />,
-)
 ```
+
+`asyncData` and `columns` have values only when `data` is a URL. The `emptyTable`
+and `loader` elements cannot read the state.
 
 ## Demos
 
-You can try _react-smart-data-table_ with different UI libraries in the demo
-pages below. You can experiment with different features as well.
-
-- [Semantic UI: All Features][semantic]
-
-Take a look at the full featured example's [source code][example-source].
-
-Also, see it in full integration with a simple user/group management dashboard
-application. Feel free to play around with it, it's built with hot reloading.
-
-- [Somewhere I Belong][somewhere-i-belong]
-
-If you want to play around, check out this [codepen][codepen].
+- [All features, with Semantic UI][semantic] ([source code][example-source])
+- [Somewhere I Belong][somewhere-i-belong], a dashboard to manage users and
+  groups
+- [CodePen][codepen]
 
 ## FAQ
 
-If you're having trouble with _react-smart-data-table_, please check out the
-answers below. Otherwise, feel free to open a new issue!
+- [Hide the pagination when there are few rows][hide-pagination]
+- [Use the table with server-side rendering (SSR)][ssr-integration]
+- [Handle a double click on a row][double-click]
+- [Style a single column][column-selector]
+- To control the active page, for example from the URL, call `onPageChange` in a
+  custom [paginator](#paginator).
 
-- Check [this answer][hide-pagination] to see how to hide the pagination for an
-  empty table
-- Check [this answer][ssr-integration] if you're integrating with Server Side
-  Rendering (SSR)
-- Check [this answer][double-click] if you want to implement a double click
-  event on a row
-- Check [this answer][control-page] if you want to control the active page
-  manually (e.g., based on a URL parameter)
-- Check [this answer][column-selector] if you want to style individual columns
-  differently
+For other problems, open an issue.
 
-## Forking / Contributing
+## Contributing
 
-If you want to fork or [contribute][contribute], it's easy to test your changes.
-Just run the following development commands. The _start_ instruction will start
-a development HTTP server in your computer accessible from your browser at the
-address `http://localhost:3000/`.
-
-```sh
-pnpm start
-```
+See the [contributing guidelines][contribute].
 
 <!-- References -->
 
@@ -425,13 +285,12 @@ pnpm start
 [column-selector]: https://github.com/joaocarmo/react-smart-data-table/issues/62#issuecomment-1002973644
 [contribute]: ./CONTRIBUTING.md
 [contributor]: ./CODE_OF_CONDUCT.md
-[control-page]: https://github.com/joaocarmo/react-smart-data-table/issues/60#issuecomment-974718595
 [double-click]: https://github.com/joaocarmo/react-smart-data-table/issues/59#issuecomment-969371513
 [example-source]: ./example/index.jsx
 [fetch]: https://fetch.spec.whatwg.org/
 [hide-pagination]: https://github.com/joaocarmo/react-smart-data-table/issues/42#issuecomment-828593880
 [npm]: https://badge.fury.io/js/react-smart-data-table
 [pagination]: https://react.semantic-ui.com/addons/pagination/
-[semantic]: http://joaocarmo.com/react-smart-data-table/
+[semantic]: https://joaocarmo.com/react-smart-data-table/
 [somewhere-i-belong]: https://github.com/joaocarmo/somewhere-i-belong
 [ssr-integration]: https://github.com/joaocarmo/react-smart-data-table/issues/50#issuecomment-963060887
