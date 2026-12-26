@@ -264,7 +264,6 @@ const CustomPaginator = () => {
 - [All features, with Semantic UI][semantic] ([source code][example-source])
 - [Somewhere I Belong][somewhere-i-belong], a dashboard to manage users and
   groups
-- [CodePen][codepen]
 
 ## FAQ
 
@@ -283,7 +282,6 @@ See the [contributing guidelines][contribute].
 
 <!-- References -->
 
-[codepen]: https://codepen.io/joaocarmo/pen/oNBNZBO
 [column-selector]: https://github.com/joaocarmo/react-smart-data-table/issues/62#issuecomment-1002973644
 [contribute]: ./CONTRIBUTING.md
 [contributor]: ./CODE_OF_CONDUCT.md
