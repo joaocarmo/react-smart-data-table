@@ -28,3 +28,13 @@ jobs:
 
       - name: Build the library and the example
         run: pnpm prd
+
+  lockfile:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Verify the actions lockfile
+        uses: github/gh-actions-lock@verify/v0.5.1
