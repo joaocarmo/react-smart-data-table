@@ -7,7 +7,6 @@
     "vite.config.ts",
     "vite.config.example.ts",
     "vitest.setup.ts",
-    "eslint.config.mjs",
     "lib/**/*",
     "example/**/*"
   ],

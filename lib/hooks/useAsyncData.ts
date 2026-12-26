@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import type { Dispatch } from 'react'
 import type { TableReducerAction } from './useTableReducer'
 import type { Column, UnknownObject } from '../helpers/functions'
@@ -37,14 +37,18 @@ export function useAsyncData<T = UnknownObject>({
     hideUnordered,
     dataSampling,
   })
-  latestRef.current = {
-    dataKeyResolver,
-    dataRequestOptions,
-    headers,
-    orderedHeaders,
-    hideUnordered,
-    dataSampling,
-  }
+
+  // A layout effect: a response can arrive before passive effects run
+  useLayoutEffect(() => {
+    latestRef.current = {
+      dataKeyResolver,
+      dataRequestOptions,
+      headers,
+      orderedHeaders,
+      hideUnordered,
+      dataSampling,
+    }
+  })
 
   useEffect(() => {
     if (!utils.isString(data)) {
