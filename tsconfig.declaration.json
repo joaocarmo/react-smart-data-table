@@ -4,8 +4,6 @@
     "declaration": true,
     "emitDeclarationOnly": true,
     "isolatedModules": false,
-    "module": "esnext",
-    "moduleResolution": "bundler",
     "noEmit": false,
     "rootDir": "./lib",
     "outDir": "dist"

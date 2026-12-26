@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import type { ReactNode } from 'react'
-import SmartDataTable, { useSmartDataTableContext } from '.'
-import type { Headers, RowClickFn } from './helpers/functions'
+import SmartDataTable, { useSmartDataTableContext } from './index.js'
+import type { Headers, RowClickFn } from './helpers/functions.js'
 
 type Row = { id: number; name: string }
 

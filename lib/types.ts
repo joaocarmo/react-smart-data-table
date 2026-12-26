@@ -1,7 +1,7 @@
 import type { ComponentType, ReactNode } from 'react'
-import type { TogglesSelectAllProps } from './components/Toggles'
-import type { WrappedComponentProps } from './components/helpers/with-pagination'
-import * as utils from './helpers/functions'
+import type { TogglesSelectAllProps } from './components/Toggles.js'
+import type { WrappedComponentProps } from './components/helpers/with-pagination.js'
+import * as utils from './helpers/functions.js'
 
 export interface SmartDataTableProps<T = utils.UnknownObject> {
   className: string

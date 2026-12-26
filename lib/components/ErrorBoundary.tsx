@@ -1,6 +1,6 @@
 import { Component } from 'react'
 import type { PropsWithChildren, ReactNode } from 'react'
-import * as constants from '../helpers/constants'
+import * as constants from '../helpers/constants.js'
 
 interface ErrorInfo {
   componentStack: string

@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react'
-import SmartDataTable from '../SmartDataTable'
+import SmartDataTable from '../SmartDataTable.js'
 
 const testData = [
   { _id: 1, name: 'Alice', role: 'admin' },

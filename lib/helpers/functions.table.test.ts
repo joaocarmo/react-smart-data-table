@@ -25,9 +25,9 @@ import {
   RenderOptions,
   Sorting,
   UnknownObject,
-} from './functions'
-import { DEFAULT_NO_WORD, DEFAULT_YES_WORD } from './constants'
-import { getRandomInt, imgb64 } from './tests'
+} from './functions.js'
+import { DEFAULT_NO_WORD, DEFAULT_YES_WORD } from './constants.js'
+import { getRandomInt, imgb64 } from './tests.js'
 
 const negativeImgTests: [unknown, boolean][] = [
   [null, false],

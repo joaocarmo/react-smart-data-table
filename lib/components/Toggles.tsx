@@ -1,9 +1,8 @@
 import { useCallback } from 'react'
 import type { FC } from 'react'
-import SelectAll, { ColumnToggleAllFn, SelectAllProps } from './SelectAll'
-import * as utils from '../helpers/functions'
-import * as constants from '../helpers/constants'
-import '../css/toggles.css'
+import SelectAll, { ColumnToggleAllFn, SelectAllProps } from './SelectAll.js'
+import * as utils from '../helpers/functions.js'
+import * as constants from '../helpers/constants.js'
 
 type ColumnToggleFn = (key: string) => void
 

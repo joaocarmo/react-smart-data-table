@@ -1,9 +1,9 @@
 import { renderHook, act } from '@testing-library/react'
-import { useTableReducer } from './useTableReducer'
-import type { TableReducerAction } from './useTableReducer'
-import TableAction from '../helpers/table-action.enum'
-import { ORDER_ASC, ORDER_DESC } from '../helpers/constants'
-import type { Column, Headers, UnknownObject } from '../helpers/functions'
+import { useTableReducer } from './useTableReducer.js'
+import type { TableReducerAction } from './useTableReducer.js'
+import TableAction from '../helpers/table-action.enum.js'
+import { ORDER_ASC, ORDER_DESC } from '../helpers/constants.js'
+import type { Column, Headers, UnknownObject } from '../helpers/functions.js'
 
 function setup(initialColProperties?: Headers<UnknownObject>) {
   return renderHook(() => useTableReducer(initialColProperties))

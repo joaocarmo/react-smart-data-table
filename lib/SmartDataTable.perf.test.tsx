@@ -1,6 +1,6 @@
 import { render, screen, fireEvent, act } from '@testing-library/react'
-import SmartDataTable from './SmartDataTable'
-import * as utils from './helpers/functions'
+import SmartDataTable from './SmartDataTable.js'
+import * as utils from './helpers/functions.js'
 
 // Generate 10k rows with 10 columns each
 function generateRows(count: number) {

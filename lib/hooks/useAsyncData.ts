@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import type { Dispatch } from 'react'
-import type { TableReducerAction } from './useTableReducer'
-import type { Column, UnknownObject } from '../helpers/functions'
-import TableAction from '../helpers/table-action.enum'
-import * as utils from '../helpers/functions'
+import type { TableReducerAction } from './useTableReducer.js'
+import type { Column, UnknownObject } from '../helpers/functions.js'
+import TableAction from '../helpers/table-action.enum.js'
+import * as utils from '../helpers/functions.js'
 
 interface UseAsyncDataOptions<T> {
   data: string | T[]

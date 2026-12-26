@@ -9,7 +9,7 @@ export default defineConfig(({ command }) => ({
   },
   build: {
     lib: {
-      entry: 'lib/index.ts',
+      entry: ['lib/index.ts', 'lib/css/basic.css'],
       formats: ['es'],
       fileName: 'react-smart-data-table.es',
     },
@@ -28,7 +28,7 @@ export default defineConfig(({ command }) => ({
       },
     },
     outDir: 'dist',
-    cssCodeSplit: false,
+    cssCodeSplit: true,
   },
   test: {
     globals: true,

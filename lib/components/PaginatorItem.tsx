@@ -1,8 +1,7 @@
 import { memo, MouseEvent, useCallback } from 'react'
 import type { FC } from 'react'
 import cx from 'clsx'
-import * as utils from '../helpers/functions'
-import '../css/paginator.css'
+import * as utils from '../helpers/functions.js'
 
 export type PageChangeFnOpts = {
   activePage: number

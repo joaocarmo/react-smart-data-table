@@ -5,7 +5,8 @@
     "allowSyntheticDefaultImports": true,
     "jsx": "react-jsx",
     "lib": ["es2022", "dom"],
-    "types": ["vitest/globals"]
+    "types": ["vitest/globals"],
+    "module": "nodenext"
   },
   "include": ["./lib/**/*"]
 }

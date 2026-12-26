@@ -7,8 +7,8 @@ import {
   isFunction,
   isNumber,
   isUndefined,
-} from './functions'
-import { getRandomInt } from './tests'
+} from './functions.js'
+import { getRandomInt } from './tests.js'
 
 // Set different object types
 const objectTypes = {

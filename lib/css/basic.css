@@ -1,3 +1,6 @@
+@import './paginator.css';
+@import './toggles.css';
+
 .rsdt {
   box-sizing: border-box;
 }

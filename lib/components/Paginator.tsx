@@ -1,7 +1,6 @@
 import { memo, useMemo } from 'react'
-import PaginatorItem, { PageChangeFn } from './PaginatorItem'
-import * as utils from '../helpers/functions'
-import '../css/paginator.css'
+import PaginatorItem, { PageChangeFn } from './PaginatorItem.js'
+import * as utils from '../helpers/functions.js'
 
 export interface PaginatorProps {
   activePage: number

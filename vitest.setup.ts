@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom/vitest'
 import { vi } from 'vitest'
-import type { FetchMock } from './lib/test-globals'
+import type { FetchMock } from './lib/test-globals.js'
 
 const createFetchMock = (): FetchMock => {
   const fn = vi.fn()
