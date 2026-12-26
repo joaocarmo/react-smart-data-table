@@ -549,6 +549,27 @@ test('sortBy(), should group mixed types and put empty values last', () => {
   ])
 })
 
+test.each([
+  { values: [10, '9', 8], expected: [8, '9', 10] },
+  { values: [5, '', -1], expected: [-1, 5, ''] },
+  {
+    values: ['10', '-', 11, '9', 8],
+    expected: [8, '9', '10', 11, '-'],
+  },
+  { values: ['10', '9'], expected: ['10', '9'] },
+])(
+  'sortBy(), should sort numeric strings as numbers next to numbers: $values',
+  ({ values, expected }) => {
+    const sorted = sortBy(
+      values.map((value) => ({ value })),
+      'value',
+      true,
+    )
+
+    expect(sorted.map(({ value }) => value)).toEqual(expected)
+  },
+)
+
 test('sortData(), should return a properly sorted array', () => {
   type Data = {
     name: string

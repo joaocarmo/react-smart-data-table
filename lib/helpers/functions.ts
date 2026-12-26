@@ -132,9 +132,20 @@ export const sortBy = <T = UnknownObject>(
   key: string,
   compareFn: HeaderSortable<T>,
 ): T[] => {
+  // In a column with numbers, numeric strings such as '9' sort as numbers
+  const hasNumbers = arr.some((row) => typeof row[key] === 'number')
+  const getValue = (row: T) => {
+    const value = row[key] ?? undefined
+
+    // `parseFloat` rejects '', which `Number` converts to 0
+    return hasNumbers && Number(value) === parseFloat(value)
+      ? Number(value)
+      : value
+  }
+
   const defaultSort: CompareFunction<T> = (a, b) => {
-    let valueA = a[key] ?? undefined
-    let valueB = b[key] ?? undefined
+    let valueA = getValue(a)
+    let valueB = getValue(b)
 
     // `>` is always false for values such as 1 and 'a', so group them by type.
     // Empty values go last, because 'undefined' is the last type name.
