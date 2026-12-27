@@ -24,19 +24,20 @@
     "dist"
   ],
   "scripts": {
+    "build": "vite build",
     "build:docs": "rimraf dist-example && pnpm build:example",
     "build:example": "vite build --config vite.config.example.ts",
     "build:types": "tsc -p tsconfig.declaration.json",
-    "build": "vite build",
+    "check": "pnpm lint && pnpm pretty && pnpm type-check && pnpm test && pnpm prd",
     "clean": "rimraf dist/ dist-example/",
     "dev": "vite",
-    "lint:fix": "oxlint --fix",
     "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
     "prd": "pnpm build && pnpm build:types && pnpm build:example",
     "prepare": "husky",
-    "preview": "vite preview",
-    "pretty:fix": "oxfmt",
     "pretty": "oxfmt --check",
+    "pretty:fix": "oxfmt",
+    "preview": "vite preview",
     "start": "vite",
     "test": "vitest run",
     "type-check": "tsc --noEmit --project tsconfig.check.json"
@@ -45,7 +46,8 @@
     "*.{js,jsx,ts,tsx}": [
       "oxlint --fix",
       "oxfmt"
-    ]
+    ],
+    "*.{css,json,md,yml,yaml}": "oxfmt"
   },
   "repository": {
     "type": "git",
