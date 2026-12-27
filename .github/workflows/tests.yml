@@ -7,6 +7,9 @@ on:
     branches: [main]
   workflow_call:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -14,6 +17,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up pnpm, Node.js and dependencies
         uses: pnpm/setup@v3.2.0
@@ -42,6 +47,22 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Verify the actions lockfile
         uses: github/gh-actions-lock@verify/v0.5.1
+
+  # The ruleset requires this job, so a change to the jobs above needs no change there
+  check:
+    # Without this, a failed job would skip the check, and GitHub counts a skipped check as passed
+    if: always()
+    needs: [build]
+    runs-on: ubuntu-latest
+    permissions: {}
+
+    steps:
+      - name: Require every job to succeed
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: jq -e 'all(.[]; .result == "success")' <<<"$NEEDS"
