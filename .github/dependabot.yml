@@ -6,15 +6,25 @@ updates:
     directory: '/'
     schedule:
       interval: 'weekly'
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        update-types: ['minor', 'patch']
   # Maintain dependencies for npm packages
   - package-ecosystem: 'npm'
     directory: '/'
     schedule:
       interval: 'weekly'
+    cooldown:
+      default-days: 7
     groups:
+      # React and its types must have matching versions, so their majors come together too
       react:
         patterns:
           - 'react'
           - 'react-dom'
           - '@types/react'
           - '@types/react-dom'
+      npm:
+        update-types: ['minor', 'patch']

@@ -49,9 +49,11 @@ The release tag is the only source of the version. On `main`, the version in
    changes in the release notes, then publish it. A tag on another branch fails
    the workflow.
 
-2. The `Publish` workflow runs the tests on the tagged commit, sets the version
-   from the tag, builds and publishes to npm. A pre-release gets the npm tag
-   `next`, a release gets `latest`.
+2. The `Publish` workflow runs the tests on the tagged commit. Then its `build`
+   job sets the version from the tag, builds and packs the package. Its
+   `publish` job sends that package to npm. It uses the `npm` environment, which
+   only `v*` tags can use, and runs no code from the repository. A pre-release
+   gets the npm tag `next`, a release gets `latest`.
 
 3. Check the workflow run and the version on npm.
 
