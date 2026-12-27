@@ -1,7 +1,7 @@
 # react-smart-data-table
 
 [![npm version](https://badge.fury.io/js/react-smart-data-table.svg)][npm]
-[![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-v2.0%20adopted-ff69b4.svg)][contributor]
+[![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-3.0-ff69b4.svg)][contributor]
 ![Workflow Status](https://github.com/joaocarmo/react-smart-data-table/workflows/Tests/badge.svg)
 
 A data table component for React that needs no configuration. Pass it an array
@@ -289,7 +289,7 @@ See the [contributing guidelines][contribute].
 
 [column-selector]: https://github.com/joaocarmo/react-smart-data-table/issues/62#issuecomment-1002973644
 [contribute]: ./CONTRIBUTING.md
-[contributor]: ./CODE_OF_CONDUCT.md
+[contributor]: https://github.com/joaocarmo/.github/blob/main/CODE_OF_CONDUCT.md
 [double-click]: https://github.com/joaocarmo/react-smart-data-table/issues/59#issuecomment-969371513
 [example-source]: ./example/index.jsx
 [fetch]: https://fetch.spec.whatwg.org/

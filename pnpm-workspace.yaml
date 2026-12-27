@@ -1,0 +1,4 @@
+# 1 day, in minutes. Dependabot waits 7 days, but security updates skip its cooldown.
+minimumReleaseAge: 1440
+# Rejects a version published with weaker proof of origin than an earlier one.
+trustPolicy: no-downgrade

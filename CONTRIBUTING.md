@@ -23,18 +23,22 @@ The example opens at `http://localhost:3000/`.
 3. Avoid breaking changes. If you need one, explain why. Versions follow
    [SemVer][1].
 
-4. Run the checks:
+4. Run `pnpm check`. It runs the same checks as CI, in this order:
 
    ```sh
-   pnpm lint
+   pnpm lint        # oxlint; pnpm lint:fix fixes what it can
+   pnpm pretty      # oxfmt; pnpm pretty:fix formats every file
    pnpm type-check
    pnpm test
-   pnpm pretty
+   pnpm prd         # builds the library, its types and the example
    ```
 
 5. After you change a `uses:` line in a workflow, run [`gh actions-lock`][3] and
    commit `.github/workflows/actions.lock`. Use a full version tag, such as
    `actions/checkout@v7.0.1`.
+
+`pnpm-workspace.yaml` makes pnpm reject a version that is less than 1 day old,
+or that has weaker proof of origin than an earlier version.
 
 ## Release
 
@@ -56,5 +60,5 @@ The release tag is the only source of the version. On `main`, the version in
 Follow the [code of conduct][2].
 
 [1]: https://semver.org/
-[2]: ./CODE_OF_CONDUCT.md
+[2]: https://github.com/joaocarmo/.github/blob/main/CODE_OF_CONDUCT.md
 [3]: https://github.com/github/gh-actions-lock
