@@ -8,6 +8,7 @@ updates:
       interval: 'weekly'
     cooldown:
       default-days: 7
+    assignees: ['joaocarmo']
     groups:
       github-actions:
         update-types: ['minor', 'patch']
@@ -18,6 +19,7 @@ updates:
       interval: 'weekly'
     cooldown:
       default-days: 7
+    assignees: ['joaocarmo']
     groups:
       # React and its types must have matching versions, so their majors come together too
       react:
