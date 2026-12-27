@@ -51,11 +51,16 @@ The release tag is the only source of the version. On `main`, the version in
 
 2. The `Publish` workflow runs the tests on the tagged commit. Then its `build`
    job sets the version from the tag, builds and packs the package. Its
-   `publish` job sends that package to npm. It uses the `npm` environment, which
-   only `v*` tags can use, and runs no code from the repository. A pre-release
-   gets the npm tag `next`, a release gets `latest`.
+   `publish` job stages that package on npm, where nobody can install it yet. It
+   uses the `npm` environment, which only `v*` tags can use, and runs no code
+   from the repository. A pre-release gets the npm tag `next`, a release gets
+   `latest`.
 
-3. Check the workflow run and the version on npm.
+3. Open the **Staged Packages** tab on npmjs.com, check the version and approve
+   it with two-factor authentication (2FA). npm publishes it then. A workflow
+   can't approve a version, so a stolen GitHub token can't publish one.
+
+4. Check the version on npm.
 
 ## Code of conduct
 

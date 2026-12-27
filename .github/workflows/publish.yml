@@ -14,6 +14,7 @@ jobs:
   build:
     needs: checks
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       # The history of main is needed for the check below
@@ -56,10 +57,11 @@ jobs:
           path: package.tgz
           if-no-files-found: error
 
-  # Runs no code from the repository or its dependencies, because this job can publish to npm
+  # Runs no code from the repository or its dependencies, because this job can stage releases on npm
   publish:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment: npm
 
     permissions:
@@ -71,13 +73,14 @@ jobs:
         with:
           name: package
 
-      # Trusted publishing needs npm 11.5.1 or later
+      # Staged publishing needs npm 11.15.0 or later
       - name: Use Node.js 26
         uses: actions/setup-node@v7.2.0
         with:
           node-version: 26
 
-      - name: Publish to npm
+      # npm publishes the version only after the maintainer approves it with 2FA
+      - name: Stage on npm
         env:
           DIST_TAG: ${{ github.event.release.prerelease && 'next' || 'latest' }}
-        run: npm publish ./package.tgz --tag "$DIST_TAG"
+        run: npm stage publish ./package.tgz --tag "$DIST_TAG"
